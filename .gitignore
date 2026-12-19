@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+!.env.example
+*.pem
+*.key
+*.tfstate*
+.terraform/
+node_modules/
+data/
+mlruns/
+*.pt
