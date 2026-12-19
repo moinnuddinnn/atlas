@@ -5,6 +5,9 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -12,6 +15,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements-dev.txt
-      - run: make test demo
+      - run: make check
