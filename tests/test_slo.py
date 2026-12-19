@@ -14,3 +14,21 @@ def test_window():
 def test_invalid(args):
     with pytest.raises(ValueError):
         burn_rate(*args)
+
+
+@pytest.mark.parametrize("total,target", [(10, .9), (100, .99), (1000, .999)])
+def test_exact_budget(total, target):
+    assert burn_rate(total, 1, target) == 1
+    assert burn_rate(total, total, target) == total
+
+
+@pytest.mark.parametrize("target", [None, True, "0.99", float("nan"), float("inf")])
+def test_invalid_target_even_without_traffic(target):
+    with pytest.raises(ValueError):
+        burn_rate(0, 0, target)
+
+
+@pytest.mark.parametrize("counts", [(True, 0), (1, False), (0, 1)])
+def test_bad_counts(counts):
+    with pytest.raises(ValueError):
+        burn_rate(*counts)
