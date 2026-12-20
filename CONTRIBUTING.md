@@ -6,7 +6,7 @@ After the first hosted run, configure a main ruleset requiring pull requests and
 
 For each release update CHANGELOG.md, run make test and make demo, then annotate the semantic version tag on the merged commit. Publish release notes with limitations.
 
-Report security issues privately to the maintainer. Exclude tokens, raw customer telemetry and private configuration from issues, logs and commits.
+Follow the [security policy](SECURITY.md) for private reporting. Exclude tokens, raw customer telemetry and private configuration from issues, logs and commits.
 
 ## Python quality checks
 
