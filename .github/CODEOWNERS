@@ -1,0 +1,9 @@
+# Default owner for all current and future paths, including this file.
+* @moinnuddinnn
+
+# Keep area rules below the default when ownership is delegated.
+/atlas/             @moinnuddinnn
+/tests/             @moinnuddinnn
+/docs/              @moinnuddinnn
+/scripts/           @moinnuddinnn
+/.github/           @moinnuddinnn
