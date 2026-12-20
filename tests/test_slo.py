@@ -16,7 +16,7 @@ def test_invalid(args):
         burn_rate(*args)
 
 
-@pytest.mark.parametrize("total,target", [(10, .9), (100, .99), (1000, .999)])
+@pytest.mark.parametrize("total,target", [(10, 0.9), (100, 0.99), (1000, 0.999)])
 def test_exact_budget(total, target):
     assert burn_rate(total, 1, target) == 1
     assert burn_rate(total, total, target) == total

@@ -5,6 +5,16 @@ demo:
 	python -m atlas.slo
 
 .PHONY: check
-check: test demo
+check: lint format-check test demo
 	bash -n scripts/verify.sh
 	python -m pip check
+
+.PHONY: lint format-check format
+lint:
+	python -m ruff check .
+
+format-check:
+	python -m ruff format --check .
+
+format:
+	python -m ruff format .
