@@ -29,7 +29,7 @@ Both CI Python versions run this gate through make check.
 
 ## Commit hooks
 
-Activate .venv and install requirements-dev.txt, then run make hooks-install
+Activate .venv and install requirements-dev.txt, then run make secrets-install and make hooks-install
 once per clone. Keep the environment active when committing. Local hooks use
 the pinned tools on PATH. Run make hooks to check all tracked files, as CI does.
 Whitespace and final newline fixes modify files. Review git diff, stage the
@@ -48,3 +48,15 @@ the direct dependency responsible, update its pin and rerun make audit and
 make check. Document any remaining blocker in Jira. If resolution or advisory
 lookup fails, check network access and retry. Never treat a failed lookup as
 a clean result. The scan does not modify pins.
+
+## Secret scanning
+
+On Linux x86-64 run make secrets-install once per clone. This downloads
+Gitleaks 8.30.1, verifies SHA-256 and installs under ignored .tools/.
+On other systems put the same version on PATH. The commit hook scans staged
+changes only, even under make hooks. Run make secrets for committed history
+reachable from HEAD. CI fetches full history and runs both checks.
+
+If blocked, remove the sensitive value, stage the correction and retry.
+Rotate exposed credentials immediately and follow SECURITY.md. Never paste
+secrets into issues or CI logs. Missing scanners fail the check.
