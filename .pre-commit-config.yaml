@@ -21,3 +21,9 @@ repos:
         language: system
         entry: python -m ruff format --check
         types: [python]
+      - id: gitleaks
+        name: Gitleaks staged changes
+        language: system
+        entry: bash scripts/secrets.sh --staged --pre-commit
+        pass_filenames: false
+        always_run: true

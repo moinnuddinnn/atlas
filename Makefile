@@ -37,3 +37,10 @@ hooks:
 .PHONY: audit
 audit:
 	python -m pip_audit --strict -r requirements-dev.txt
+
+.PHONY: secrets-install secrets
+secrets-install:
+	bash scripts/install-gitleaks.sh
+
+secrets:
+	bash scripts/secrets.sh --log-opts=HEAD
