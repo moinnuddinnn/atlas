@@ -26,3 +26,10 @@ coverage:
 .PHONY: typecheck
 typecheck:
 	python -m mypy
+
+.PHONY: hooks-install hooks
+hooks-install:
+	python -m pre_commit install
+
+hooks:
+	python -m pre_commit run --all-files

@@ -3,3 +3,5 @@ ruff==0.14.10
 pytest-cov==7.0.0
 coverage==7.13.1
 mypy==1.19.1
+pre-commit==4.5.1
+pre-commit-hooks==6.0.0

@@ -18,6 +18,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements-dev.txt
       - run: make check
+      - run: make hooks
       - name: Save coverage reports
         if: always()
         uses: actions/upload-artifact@v4
