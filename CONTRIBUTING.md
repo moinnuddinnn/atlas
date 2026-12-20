@@ -19,3 +19,10 @@ The minimum is 90% combined statement and branch coverage of atlas, measured
 separately on each CI Python version. Open htmlcov/index.html to inspect missed
 paths. CI retains the HTML and coverage.xml reports for seven days, including
 when the threshold fails. Add meaningful tests for missing paths before merging.
+
+## Static typing
+
+Run make typecheck after installing requirements-dev.txt. Strict mypy checks the
+atlas package with the active Python interpreter. Annotate parameters and return
+values, including -> None. Tests exercise invalid runtime inputs separately.
+Both CI Python versions run this gate through make check.

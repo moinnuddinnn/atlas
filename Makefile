@@ -5,7 +5,7 @@ demo:
 	python -m atlas.slo
 
 .PHONY: check
-check: lint format-check coverage demo
+check: lint format-check coverage typecheck demo
 	bash -n scripts/verify.sh
 	python -m pip check
 
@@ -22,3 +22,7 @@ format:
 .PHONY: coverage
 coverage:
 	python -m pytest -q --cov --cov-report=term-missing --cov-report=xml --cov-report=html
+
+.PHONY: typecheck
+typecheck:
+	python -m mypy

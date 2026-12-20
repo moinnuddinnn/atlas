@@ -13,3 +13,8 @@ source = ["atlas"]
 fail_under = 90
 precision = 2
 show_missing = true
+
+[tool.mypy]
+strict = true
+show_error_codes = true
+files = ["atlas"]
