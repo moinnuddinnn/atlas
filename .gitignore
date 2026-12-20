@@ -17,3 +17,4 @@ mlruns/
 .coverage.*
 coverage.xml
 htmlcov/
+.mypy_cache/
