@@ -32,3 +32,10 @@ def test_invalid_target_even_without_traffic(target):
 def test_bad_counts(counts):
     with pytest.raises(ValueError):
         burn_rate(*counts)
+
+
+def test_demo(capsys):
+    import runpy
+
+    runpy.run_path("atlas/slo.py", run_name="__main__")
+    assert "2.00x" in capsys.readouterr().out

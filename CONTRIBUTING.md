@@ -11,3 +11,11 @@ Report security issues privately to the maintainer. Exclude tokens, raw customer
 ## Python quality checks
 
 Install requirements-dev.txt in your virtual environment. Run make lint and make format-check for read-only checks. Use make format to rewrite formatting, review git diff and run make check before pushing. CI runs the same checks.
+
+## Coverage
+
+Run make test for fast feedback. Run make coverage or make check before pushing.
+The minimum is 90% combined statement and branch coverage of atlas, measured
+separately on each CI Python version. Open htmlcov/index.html to inspect missed
+paths. CI retains the HTML and coverage.xml reports for seven days, including
+when the threshold fails. Add meaningful tests for missing paths before merging.
