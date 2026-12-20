@@ -1,12 +1,71 @@
-# Workflow
+# Contributing to ATLAS
 
-Pick one issue and move it through Backlog, In progress, Review and Done. Branch from updated main using feat/atlas-1-gateway or fix/atlas-2-tracing. Use conventional commits, link the issue and include test evidence. Squash merge after CI passes.
+## Set up a clean checkout
 
-After the first hosted run, configure a main ruleset requiring pull requests and both Python test checks. Disable force pushes and deletion. For solo work allow zero required approvals.
+Use Git, Bash, Make and Python 3.11 or 3.12 with venv to match CI.
+The Linux x86-64 installer also needs curl, tar and coreutils. On other
+platforms install Gitleaks 8.30.1 on PATH and skip make secrets-install.
 
-For each release update CHANGELOG.md, run make test and make demo, then annotate the semantic version tag on the merged commit. Publish release notes with limitations.
+```bash
+git clone https://github.com/moinnuddinnn/atlas.git
+cd atlas
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+make secrets-install
+make hooks-install
+make check
+make hooks
+make secrets
+make audit
+```
 
-Follow the [security policy](SECURITY.md) for private reporting. Exclude tokens, raw customer telemetry and private configuration from issues, logs and commits.
+In an existing checkout, activate .venv each session. Refresh dependencies
+when the requirements change. Install hooks once per clone.
+
+## Take one ticket from Jira to review
+
+1. Read the acceptance criteria, agree on the smallest verifiable change
+   and move the ticket to In Progress. External contributors can reference
+   a GitHub issue if Jira is unavailable.
+2. Start with a clean working tree. Use type/ATLAS-number-short-description
+   for the branch. Substitute your own ticket in the example below.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c docs/ATLAS-22-standards
+```
+
+3. Add tests for changed behavior, including a failure case. For docs,
+   reproduce instructions in a fresh clone. For ML work, record the data
+   version, split, seed, baseline and evaluation metric.
+4. Stage only intended files. Review git diff --cached and run git diff
+   --cached --check. Use a conventional commit type such as feat, fix,
+   docs, test, ci or refactor. Keep the Jira key in the squash title.
+
+```bash
+git add CONTRIBUTING.md .github/pull_request_template.md
+git diff --cached --check
+git commit -m "docs: document engineering workflow (ATLAS-22)"
+make check && make hooks && make secrets && make audit
+git push -u origin HEAD
+```
+
+5. Open a PR against main with the ticket link, evidence and rollback steps.
+   For a fork, push to your fork and select the upstream main branch as base.
+   Follow the [security policy](SECURITY.md) for sensitive reports.
+
+## Definition of Done
+
+- Acceptance criteria are demonstrated with sanitized evidence in the PR.
+- Both CI Python jobs pass on the reviewed revision. Review comments are resolved.
+- Update affected docs and record user-visible changes in CHANGELOG.md.
+- Squash merge, verify the result on main and link the merged PR in Jira
+  before marking the ticket Done. Track deferred work separately.
+
+For a release, run the full checks on the merged commit, annotate the
+semantic version tag and publish release notes with known limitations.
 
 ## Python quality checks
 
