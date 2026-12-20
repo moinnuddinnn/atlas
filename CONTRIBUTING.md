@@ -26,3 +26,12 @@ Run make typecheck after installing requirements-dev.txt. Strict mypy checks the
 atlas package with the active Python interpreter. Annotate parameters and return
 values, including -> None. Tests exercise invalid runtime inputs separately.
 Both CI Python versions run this gate through make check.
+
+## Commit hooks
+
+Activate .venv and install requirements-dev.txt, then run make hooks-install
+once per clone. Keep the environment active when committing. Local hooks use
+the pinned tools on PATH. Run make hooks to check all tracked files, as CI does.
+Whitespace and final newline fixes modify files. Review git diff, stage the
+intended corrections and retry. For formatting failures run make format first.
+Run python -m pre_commit uninstall to remove the hook from this clone.
