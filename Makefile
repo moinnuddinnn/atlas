@@ -44,3 +44,7 @@ secrets-install:
 
 secrets:
 	bash scripts/secrets.sh --log-opts=HEAD
+
+.PHONY: release-dry-run
+release-dry-run: check hooks secrets audit
+	bash scripts/release.sh
