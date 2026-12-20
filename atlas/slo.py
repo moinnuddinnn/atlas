@@ -2,6 +2,7 @@
 
 from fractions import Fraction
 
+
 def burn_rate(total: int, failed: int, target: float = 0.999) -> float | None:
     if type(total) is not int or type(failed) is not int or not 0 <= failed <= total:
         raise ValueError("Expected integer counts with 0 <= failed <= total")

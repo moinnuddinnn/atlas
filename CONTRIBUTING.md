@@ -7,3 +7,7 @@ After the first hosted run, configure a main ruleset requiring pull requests and
 For each release update CHANGELOG.md, run make test and make demo, then annotate the semantic version tag on the merged commit. Publish release notes with limitations.
 
 Report security issues privately to the maintainer. Exclude tokens, raw customer telemetry and private configuration from issues, logs and commits.
+
+## Python quality checks
+
+Install requirements-dev.txt in your virtual environment. Run make lint and make format-check for read-only checks. Use make format to rewrite formatting, review git diff and run make check before pushing. CI runs the same checks.
