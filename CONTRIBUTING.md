@@ -35,3 +35,16 @@ the pinned tools on PATH. Run make hooks to check all tracked files, as CI does.
 Whitespace and final newline fixes modify files. Review git diff, stage the
 intended corrections and retry. For formatting failures run make format first.
 Run python -m pre_commit uninstall to remove the hook from this clone.
+
+## Development dependency audit
+
+Run make audit from an activated development environment with network access.
+The scan resolves requirements-dev.txt and its dependencies for the current
+Python version and checks known advisories. CI runs it after hooks on both
+Python versions. Review requirement changes before resolving them locally.
+
+For a finding, record the package, advisory and affected version. Identify
+the direct dependency responsible, update its pin and rerun make audit and
+make check. Document any remaining blocker in Jira. If resolution or advisory
+lookup fails, check network access and retry. Never treat a failed lookup as
+a clean result. The scan does not modify pins.

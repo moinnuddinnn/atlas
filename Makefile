@@ -33,3 +33,7 @@ hooks-install:
 
 hooks:
 	python -m pre_commit run --all-files
+
+.PHONY: audit
+audit:
+	python -m pip_audit --strict -r requirements-dev.txt
