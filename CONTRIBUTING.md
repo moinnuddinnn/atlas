@@ -119,3 +119,18 @@ reachable from HEAD. CI fetches full history and runs both checks.
 If blocked, remove the sensitive value, stage the correction and retry.
 Rotate exposed credentials immediately and follow SECURITY.md. Never paste
 secrets into issues or CI logs. Missing scanners fail the check.
+
+## Code ownership
+
+[CODEOWNERS](.github/CODEOWNERS) routes review to @moinnuddinnn across
+the repository. Keep the default first. The last matching rule wins.
+When delegating, list all intended owners together on the matching line
+and verify their write access. Keep mandatory owner approval disabled
+while there is only one maintainer. Existing CI checks still apply.
+
+For a proposed change, use GitHub CLI on the pushed branch and check
+that the errors array is empty before merging:
+
+```bash
+gh api --method GET repos/moinnuddinnn/atlas/codeowners/errors -f ref="$(git branch --show-current)" --jq '.errors'
+```
